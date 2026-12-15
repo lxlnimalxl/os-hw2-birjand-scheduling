@@ -1,17 +1,12 @@
-﻿========================================
-تمرین دوم — سیستم‌عامل ۱ — دانشگاه بیرجند
-نتایج اجرای برنامه‌ها
-Repo: https://github.com/lxlnimalxl/os-hw2-birjand-scheduling
+========================================
+ University of Birjand - OS1 HW2
+ Environment: Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+ GCC: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+ Whoami: runner  UID=1001
 ========================================
 
-----------------------------------------
-تمرین ۱-الف: SJF (Non-Preemptive)
-----------------------------------------
-Enter number of processes: 3
-Enter arrival and burst times:
-P1 0 6
-P2 2 4
-P3 4 8
+===== [1-a] SJF Non-Preemptive =====
+Enter number of processes: Enter arrival and burst times:
 
 Gantt Chart: P1, P2, P3
 Process    Waiting Time    Turnaround Time
@@ -21,16 +16,9 @@ P3         6               14
 Average Waiting Time: 3.33
 Average Turnaround Time: 9.33
 
-----------------------------------------
-تمرین ۱-ب: Round Robin (quantum = 2)
-----------------------------------------
-Enter number of processes: 3
-Enter arrival and burst times:
-P1 0 5
-P2 1 3
-P3 2 7
-Enter time quantum: 2
-
+===== [1-b] Round Robin =====
+Enter number of processes: Enter arrival and burst times:
+Enter time quantum: 
 Gantt Chart: P1, P2, P3, P1, P2, P3, P1, P3, P3
 Process    Waiting Time    Turnaround Time
 P1         7               12
@@ -39,26 +27,17 @@ P3         6               13
 Average Waiting Time: 6.00
 Average Turnaround Time: 11.00
 
-----------------------------------------
-تمرین ۲: fork + nice (Linux, sudo on GitHub Actions ubuntu-latest)
-----------------------------------------
+===== [2] fork + nice (sudo) =====
 Starting priority/nice demonstration (Linux)
 Pinning all children to CPU 0 for fair comparison...
 
-Process 1 (Priority = 0): 1.28 s
-Process 2 (Priority = 10): 1.86 s
-Process 3 (Priority = -5): 0.86 s
+Process 1 (Priority = 0): 1.11 s
+Process 2 (Priority = 10): 1.58 s
+Process 3 (Priority = -5): 0.71 s
 Fastest process: Process 3
 
 Comparison:
   Lower nice value => higher scheduling priority => usually shorter time
   under CPU contention (all pinned to one core).
 
-(اجرای دوم)
-Process 1 (Priority = 0): 1.24 s
-Process 2 (Priority = 10): 1.81 s
-Process 3 (Priority = -5): 0.78 s
-Fastest process: Process 3
-
-نکته: nice=-5 نیاز به دسترسی root دارد (sudo). روی OnlineGDB بدون root،
-Process 3 به nice=0 برمی‌گردد؛ روی لینوکس با sudo خروجی بالا به‌دست آمد.
+===== DONE =====
