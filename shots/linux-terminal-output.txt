@@ -1,0 +1,43 @@
+========================================
+ University of Birjand - OS1 HW2
+ Environment: Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+ GCC: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+ Whoami: runner  UID=1001
+========================================
+
+===== [1-a] SJF Non-Preemptive =====
+Enter number of processes: Enter arrival and burst times:
+
+Gantt Chart: P1, P2, P3
+Process    Waiting Time    Turnaround Time
+P1         0               6
+P2         4               8
+P3         6               14
+Average Waiting Time: 3.33
+Average Turnaround Time: 9.33
+
+===== [1-b] Round Robin =====
+Enter number of processes: Enter arrival and burst times:
+Enter time quantum: 
+Gantt Chart: P1, P2, P3, P1, P2, P3, P1, P3, P3
+Process    Waiting Time    Turnaround Time
+P1         7               12
+P2         5               8
+P3         6               13
+Average Waiting Time: 6.00
+Average Turnaround Time: 11.00
+
+===== [2] fork + nice (sudo) =====
+Starting priority/nice demonstration (Linux)
+Pinning all children to CPU 0 for fair comparison...
+
+Process 1 (Priority = 0): 1.11 s
+Process 2 (Priority = 10): 1.58 s
+Process 3 (Priority = -5): 0.71 s
+Fastest process: Process 3
+
+Comparison:
+  Lower nice value => higher scheduling priority => usually shorter time
+  under CPU contention (all pinned to one core).
+
+===== DONE =====

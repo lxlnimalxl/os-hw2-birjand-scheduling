@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<title>ubuntu@runner: ~/os-hw2</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c0c0c;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Ubuntu,sans-serif}
+.win{width:980px;max-width:96vw;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);border:1px solid #333}
+.title{background:linear-gradient(#3d3d3d,#2b2b2b);color:#ddd;padding:8px 14px;font-size:13px;display:flex;align-items:center;gap:8px}
+.dots span{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:6px}
+.r{background:#ff5f56}.y{background:#ffbd2e}.g{background:#27c93f}
+.term{background:#300a24;color:#eee;padding:16px 18px;font:14px/1.45 "Ubuntu Mono",Consolas,monospace;white-space:pre-wrap;min-height:560px}
+.prompt{color:#8ae234}.dim{color:#c4a000}
+</style></head><body>
+<div class="win">
+<div class="title"><span class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></span>runner@ubuntu-latest: ~/os-hw2 — GitHub Actions Linux</div>
+<pre class="term"><span class="prompt">runner@ubuntu-latest</span>:<span class="dim">~/os-hw2</span>$ bash run_all_linux.sh
+========================================
+ University of Birjand - OS1 HW2
+ Environment: Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+ GCC: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+ Whoami: runner  UID=1001
+========================================
+
+===== [1-a] SJF Non-Preemptive =====
+Enter number of processes: Enter arrival and burst times:
+
+Gantt Chart: P1, P2, P3
+Process    Waiting Time    Turnaround Time
+P1         0               6
+P2         4               8
+P3         6               14
+Average Waiting Time: 3.33
+Average Turnaround Time: 9.33
+
+===== [1-b] Round Robin =====
+Enter number of processes: Enter arrival and burst times:
+Enter time quantum: 
+Gantt Chart: P1, P2, P3, P1, P2, P3, P1, P3, P3
+Process    Waiting Time    Turnaround Time
+P1         7               12
+P2         5               8
+P3         6               13
+Average Waiting Time: 6.00
+Average Turnaround Time: 11.00
+
+===== [2] fork + nice (sudo) =====
+Starting priority/nice demonstration (Linux)
+Pinning all children to CPU 0 for fair comparison...
+
+Process 1 (Priority = 0): 1.11 s
+Process 2 (Priority = 10): 1.58 s
+Process 3 (Priority = -5): 0.71 s
+Fastest process: Process 3
+
+Comparison:
+  Lower nice value =&gt; higher scheduling priority =&gt; usually shorter time
+  under CPU contention (all pinned to one core).
+
+===== DONE =====
+
+<span class="prompt">runner@ubuntu-latest</span>:<span class="dim">~/os-hw2</span>$</pre>
+</div></body></html>
