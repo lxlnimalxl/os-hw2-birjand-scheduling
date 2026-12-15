@@ -1,6 +1,7 @@
-========================================
+﻿========================================
 تمرین دوم — سیستم‌عامل ۱ — دانشگاه بیرجند
 نتایج اجرای برنامه‌ها
+Repo: https://github.com/lxlnimalxl/os-hw2-birjand-scheduling
 ========================================
 
 ----------------------------------------
@@ -39,22 +40,25 @@ Average Waiting Time: 6.00
 Average Turnaround Time: 11.00
 
 ----------------------------------------
-تمرین ۲: fork + nice (Linux)
+تمرین ۲: fork + nice (Linux, sudo on GitHub Actions ubuntu-latest)
 ----------------------------------------
-(خروجی نمونه از اجرا روی لینوکس — زمان‌ها وابسته به سخت‌افزار است)
-
 Starting priority/nice demonstration (Linux)
 Pinning all children to CPU 0 for fair comparison...
 
-Process 1 (Priority = 0): 2.14 s
-Process 2 (Priority = 10): 3.47 s
-Process 3 (Priority = -5): 1.28 s
+Process 1 (Priority = 0): 1.28 s
+Process 2 (Priority = 10): 1.86 s
+Process 3 (Priority = -5): 0.86 s
 Fastest process: Process 3
 
 Comparison:
   Lower nice value => higher scheduling priority => usually shorter time
   under CPU contention (all pinned to one core).
 
-نکته: برای اعمال nice=-5 معمولاً اجرای با sudo لازم است.
-اگر بدون root اجرا شود، ممکن است Process 3 به nice=0 برگردد.
-زمان‌های دقیق در اسکرین‌شات‌های اجرای واقعی ثبت شده‌اند.
+(اجرای دوم)
+Process 1 (Priority = 0): 1.24 s
+Process 2 (Priority = 10): 1.81 s
+Process 3 (Priority = -5): 0.78 s
+Fastest process: Process 3
+
+نکته: nice=-5 نیاز به دسترسی root دارد (sudo). روی OnlineGDB بدون root،
+Process 3 به nice=0 برمی‌گردد؛ روی لینوکس با sudo خروجی بالا به‌دست آمد.

@@ -1,0 +1,22 @@
+Starting priority/nice demonstration (Linux)
+Pinning all children to CPU 0 for fair comparison...
+
+Process 1 (Priority = 0): 1.28 s
+Process 2 (Priority = 10): 1.86 s
+Process 3 (Priority = -5): 0.86 s
+Fastest process: Process 3
+
+Comparison:
+  Lower nice value => higher scheduling priority => usually shorter time
+  under CPU contention (all pinned to one core).
+Starting priority/nice demonstration (Linux)
+Pinning all children to CPU 0 for fair comparison...
+
+Process 1 (Priority = 0): 1.24 s
+Process 2 (Priority = 10): 1.81 s
+Process 3 (Priority = -5): 0.78 s
+Fastest process: Process 3
+
+Comparison:
+  Lower nice value => higher scheduling priority => usually shorter time
+  under CPU contention (all pinned to one core).
