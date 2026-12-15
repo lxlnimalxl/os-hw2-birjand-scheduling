@@ -1,0 +1,16 @@
+﻿name: run-nice
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build and run with sudo
+        run: |
+          gcc -O2 -o priority_nice priority_nice.c
+          sudo ./priority_nice | tee nice-out.txt
+          sudo ./priority_nice | tee -a nice-out.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nice-out
+          path: nice-out.txt
