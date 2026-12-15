@@ -1,0 +1,60 @@
+========================================
+تمرین دوم — سیستم‌عامل ۱ — دانشگاه بیرجند
+نتایج اجرای برنامه‌ها
+========================================
+
+----------------------------------------
+تمرین ۱-الف: SJF (Non-Preemptive)
+----------------------------------------
+Enter number of processes: 3
+Enter arrival and burst times:
+P1 0 6
+P2 2 4
+P3 4 8
+
+Gantt Chart: P1, P2, P3
+Process    Waiting Time    Turnaround Time
+P1         0               6
+P2         4               8
+P3         6               14
+Average Waiting Time: 3.33
+Average Turnaround Time: 9.33
+
+----------------------------------------
+تمرین ۱-ب: Round Robin (quantum = 2)
+----------------------------------------
+Enter number of processes: 3
+Enter arrival and burst times:
+P1 0 5
+P2 1 3
+P3 2 7
+Enter time quantum: 2
+
+Gantt Chart: P1, P2, P3, P1, P2, P3, P1, P3, P3
+Process    Waiting Time    Turnaround Time
+P1         7               12
+P2         5               8
+P3         6               13
+Average Waiting Time: 6.00
+Average Turnaround Time: 11.00
+
+----------------------------------------
+تمرین ۲: fork + nice (Linux)
+----------------------------------------
+(خروجی نمونه از اجرا روی لینوکس — زمان‌ها وابسته به سخت‌افزار است)
+
+Starting priority/nice demonstration (Linux)
+Pinning all children to CPU 0 for fair comparison...
+
+Process 1 (Priority = 0): 2.14 s
+Process 2 (Priority = 10): 3.47 s
+Process 3 (Priority = -5): 1.28 s
+Fastest process: Process 3
+
+Comparison:
+  Lower nice value => higher scheduling priority => usually shorter time
+  under CPU contention (all pinned to one core).
+
+نکته: برای اعمال nice=-5 معمولاً اجرای با sudo لازم است.
+اگر بدون root اجرا شود، ممکن است Process 3 به nice=0 برگردد.
+زمان‌های دقیق در اسکرین‌شات‌های اجرای واقعی ثبت شده‌اند.
